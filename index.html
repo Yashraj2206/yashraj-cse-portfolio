@@ -1,309 +1,883 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1020">
 <title>Yashraj Singh Sisodiya | CS Portfolio</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root{--bg:#0b1020;--s:#141e35;--t:#f4f7ff;--m:#aab5cf;--l:#2a3855;--a:#72e0d1;--b:#8b9cff;--w:1100px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{background:radial-gradient(ellipse at 80% 0%,#344b8b55,transparent 34%),radial-gradient(ellipse at 0% 40%,#167b7540,transparent 30%),var(--bg);color:var(--t);font:16px/1.7 "DM Sans",sans-serif}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(var(--w),calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:5;background:#0b1020ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--l)}
-nav{height:72px;display:flex;align-items:center;justify-content:space-between}
-.brand{font:700 25px "Space Grotesk"}
-.brand span{color:var(--a)}
-.nav{display:flex;gap:23px;color:var(--m);font-size:14px}
-.nav a:hover{color:var(--a)}
-h1,h2,h3{font-family:"Space Grotesk";line-height:1.15}
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:55px;align-items:center;padding:90px 0;min-height:590px}
-.eyebrow,.label{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--a)}
-.eyebrow{display:inline-block;border:1px solid #72e0d155;border-radius:25px;padding:7px 13px;background:#72e0d110}
-h1{font-size:clamp(43px,6vw,70px);letter-spacing:-2.5px;margin:22px 0 15px}
-h1 span{background:linear-gradient(100deg,var(--a),var(--b));background-clip:text;color:transparent}
-.role{font-size:19px;font-weight:600;margin-bottom:14px}
-.muted,.lead,.section-head p{color:var(--m)}
-.lead{max-width:610px}
-.buttons,.social{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.btn{padding:11px 17px;border-radius:11px;font-weight:700;font-size:14px;background:linear-gradient(110deg,#168f88,#6578e8);display:inline-block}
-.btn.alt{background:transparent;border:1px solid var(--l)}
-.social{gap:20px;font-size:13px;color:var(--m)}
-.social a:hover{color:var(--a)}
-.portrait{justify-self:end;width:min(330px,100%);padding:10px;border-radius:24px;background:linear-gradient(140deg,var(--a),var(--b));box-shadow:0 25px 70px #0007}
-.portrait div{height:400px;background:white;border-radius:17px;overflow:hidden}
-.portrait img{width:100%;height:100%;object-fit:contain;display:block}
-section{padding:75px 0}
-.section-head{max-width:680px;margin-bottom:28px}
-.section-head h2{font-size:clamp(30px,4vw,42px);margin:10px 0}
-.about{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
-.panel,.fact,.edu,.timeline-item,.project,.contact{background:linear-gradient(145deg,#192540,var(--s));border:1px solid var(--l);border-radius:17px;padding:23px}
-.panel p+p{margin-top:12px}
-.facts{display:grid;gap:11px}
-.fact{padding:14px}
-.fact b{display:block;font-size:14px}
-.fact span{font-size:13px;color:var(--m)}
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
-.skill{padding:14px;border-radius:12px;background:var(--s);border:1px solid var(--l);font-weight:600}
-.skill small{display:block;color:var(--m);font-size:11px;font-weight:400}
-.education{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.edu h3{font-size:17px;margin-bottom:8px}
-.edu p{font-size:13px;color:var(--m)}
-.timeline{border-left:2px solid #72e0d166;margin-left:9px;padding-left:23px}
-.timeline-item{position:relative}
-.timeline-item:before{content:"";position:absolute;left:-30px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--a)}
-.topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.timeline h3{font-size:19px}
-.date{font-size:13px;color:var(--a)}
-.timeline p,.timeline li{color:var(--m);font-size:14px}
-.timeline ul{padding-left:19px;margin-top:8px}
-.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.project{display:flex;flex-direction:column;min-height:280px}
-.num{font-size:12px;letter-spacing:2px;color:var(--a);font-weight:700}
-.project h3{font-size:22px;margin:12px 0}
-.project p{font-size:14px;color:var(--m)}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
-.chip{font-size:11px;padding:4px 9px;border:1px solid #52618a;border-radius:20px;color:#cbd7f8}
-.repo{margin-top:auto;color:var(--a);font-weight:700;font-size:14px}
-.repo:hover{text-decoration:underline}
-.project-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
-.project-links .repo{margin-top:0}
-.contacts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.contact{overflow-wrap:anywhere}
-.contact small{display:block;color:var(--m)}
-.contact a:hover{color:var(--a)}
-footer{border-top:1px solid var(--l);padding:22px 0;color:var(--m);font-size:13px}
-.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media(max-width:780px){
-.hero{grid-template-columns:1fr;text-align:center;padding:60px 0}
-.lead{margin:auto}
-.buttons,.social{justify-content:center}
-.portrait{justify-self:center;width:280px}
-.portrait div{height:340px}
-.about{grid-template-columns:1fr}
-.skills{grid-template-columns:repeat(3,1fr)}
+:root {
+    --bg: #0b1020;
+    --s: #141e35;
+    --t: #f4f7ff;
+    --m: #aab5cf;
+    --l: #2a3855;
+    --a: #72e0d1;
+    --b: #8b9cff;
+    --w: 1100px;
 }
-@media(max-width:580px){
-.wrap{width:calc(100% - 28px)}
-nav{height:auto;padding:13px 0;align-items:flex-start;flex-direction:column;gap:9px}
-.nav{width:100%;overflow:auto;white-space:nowrap;gap:18px;padding-bottom:3px}
-.skills{grid-template-columns:repeat(2,1fr)}
-.education,.projects,.contacts{grid-template-columns:1fr}
-section{padding:58px 0}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 80% 0%, #344b8b55, transparent 34%),
+        radial-gradient(ellipse at 0% 40%, #167b7540, transparent 30%),
+        var(--bg);
+    color: var(--t);
+    font: 16px/1.7 "DM Sans", sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.wrap {
+    width: min(var(--w), calc(100% - 40px));
+    margin: auto;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #0b1020ed;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--l);
+}
+
+nav {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.brand {
+    font: 700 25px "Space Grotesk";
+    flex-shrink: 0;
+}
+
+.brand span {
+    color: var(--a);
+}
+
+.nav {
+    display: flex;
+    gap: 23px;
+    color: var(--m);
+    font-size: 14px;
+}
+
+.nav a:hover {
+    color: var(--a);
+}
+
+h1, h2, h3 {
+    font-family: "Space Grotesk";
+    line-height: 1.15;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 55px;
+    align-items: center;
+    padding: 90px 0;
+    min-height: 590px;
+}
+
+.eyebrow, .label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--a);
+}
+
+.eyebrow {
+    display: inline-block;
+    border: 1px solid #72e0d155;
+    border-radius: 25px;
+    padding: 7px 13px;
+    background: #72e0d110;
+}
+
+h1 {
+    font-size: clamp(43px, 6vw, 70px);
+    letter-spacing: -2.5px;
+    margin: 22px 0 15px;
+}
+
+h1 span {
+    background: linear-gradient(100deg, var(--a), var(--b));
+    background-clip: text;
+    color: transparent;
+}
+
+.role {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.muted, .lead, .section-head p {
+    color: var(--m);
+}
+
+.lead {
+    max-width: 610px;
+}
+
+.buttons, .social {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.btn {
+    padding: 11px 17px;
+    border-radius: 11px;
+    font-weight: 700;
+    font-size: 14px;
+    background: linear-gradient(110deg, #168f88, #6578e8);
+    display: inline-block;
+    text-align: center;
+}
+
+.btn.alt {
+    background: transparent;
+    border: 1px solid var(--l);
+}
+
+.social {
+    gap: 20px;
+    font-size: 13px;
+    color: var(--m);
+}
+
+.social a:hover {
+    color: var(--a);
+}
+
+.portrait {
+    justify-self: end;
+    width: min(330px, 100%);
+    padding: 10px;
+    border-radius: 24px;
+    background: linear-gradient(140deg, var(--a), var(--b));
+    box-shadow: 0 25px 70px #0007;
+}
+
+.portrait div {
+    height: 400px;
+    background: white;
+    border-radius: 17px;
+    overflow: hidden;
+}
+
+.portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+section {
+    padding: 75px 0;
+}
+
+.section-head {
+    max-width: 680px;
+    margin-bottom: 28px;
+}
+
+.section-head h2 {
+    font-size: clamp(30px, 4vw, 42px);
+    margin: 10px 0;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 18px;
+}
+
+.panel, .fact, .edu, .timeline-item, .project, .contact {
+    background: linear-gradient(145deg, #192540, var(--s));
+    border: 1px solid var(--l);
+    border-radius: 17px;
+    padding: 23px;
+}
+
+.panel p + p {
+    margin-top: 12px;
+}
+
+.facts {
+    display: grid;
+    gap: 11px;
+}
+
+.fact {
+    padding: 14px;
+}
+
+.fact b {
+    display: block;
+    font-size: 14px;
+}
+
+.fact span {
+    font-size: 13px;
+    color: var(--m);
+}
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.skill {
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--s);
+    border: 1px solid var(--l);
+    font-weight: 600;
+}
+
+.skill small {
+    display: block;
+    color: var(--m);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.education {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.edu h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.edu p {
+    font-size: 13px;
+    color: var(--m);
+}
+
+.timeline {
+    border-left: 2px solid #72e0d166;
+    margin-left: 9px;
+    padding-left: 23px;
+}
+
+.timeline-item {
+    position: relative;
+}
+
+.timeline-item:before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 25px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--a);
+}
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.timeline h3 {
+    font-size: 19px;
+}
+
+.date {
+    font-size: 13px;
+    color: var(--a);
+}
+
+.timeline p, .timeline li {
+    color: var(--m);
+    font-size: 14px;
+}
+
+.timeline ul {
+    padding-left: 19px;
+    margin-top: 8px;
+}
+
+/* PROJECT CARDS - RESPONSIVE FIX */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.project {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 320px;
+    overflow-wrap: anywhere;
+}
+
+.num {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--a);
+    font-weight: 700;
+}
+
+.project h3 {
+    font-size: 22px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.project p {
+    font-size: 14px;
+    color: var(--m);
+}
+
+.chips {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+}
+
+.chip {
+    font-size: 11px;
+    padding: 4px 9px;
+    border: 1px solid #52618a;
+    border-radius: 20px;
+    color: #cbd7f8;
+}
+
+.project-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.project-links .btn {
+    margin-top: 0;
+}
+
+.repo {
+    color: var(--a);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.repo:hover {
+    text-decoration: underline;
+}
+
+.contacts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.contact {
+    overflow-wrap: anywhere;
+}
+
+.contact small {
+    display: block;
+    color: var(--m);
+}
+
+.contact a:hover {
+    color: var(--a);
+}
+
+footer {
+    border-top: 1px solid var(--l);
+    padding: 22px 0;
+    color: var(--m);
+    font-size: 13px;
+}
+
+.foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* TABLET */
+@media (max-width: 780px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 60px 0;
+    }
+
+    .lead {
+        margin: auto;
+    }
+
+    .buttons, .social {
+        justify-content: center;
+    }
+
+    .portrait {
+        justify-self: center;
+        width: 280px;
+    }
+
+    .portrait div {
+        height: 340px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .skills {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 580px) {
+    .wrap {
+        width: calc(100% - 28px);
+    }
+
+    nav {
+        height: auto;
+        padding: 13px 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .nav {
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 18px;
+        padding-bottom: 3px;
+    }
+
+    .skills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .education, .projects, .contacts {
+        grid-template-columns: 1fr;
+    }
+
+    .project {
+        min-height: auto;
+    }
+
+    .project-links {
+        align-items: flex-start;
+    }
+
+    section {
+        padding: 58px 0;
+    }
 }
 </style>
 </head>
 
 <body>
+
 <header>
 <nav class="wrap">
-<a class="brand" href="#home">YS<span>.</span></a>
-<div class="nav">
-<a href="#about">About</a>
-<a href="#education">Education</a>
-<a href="#skills">Skills</a>
-<a href="#internship">Internship</a>
-<a href="#projects">Projects</a>
-<a href="#contact">Contact</a>
-</div>
+    <a class="brand" href="#home">YS<span>.</span></a>
+
+    <div class="nav">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#internship">Internship</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
 </nav>
 </header>
 
 <main>
 
+<!-- HOME -->
 <section class="hero wrap" id="home">
+
 <div>
-<div class="eyebrow">Computer Science Portfolio · Indore, India</div>
-<h1>Yashraj Singh<br><span>Sisodiya.</span></h1>
-<div class="role">Aspiring Software Engineer | ML & Cloud Enthusiast</div>
-<p class="lead">I am a Computer Science graduate interested in software development, machine learning, data analysis and cloud computing. I enjoy learning through hands-on projects and building technology solutions for practical problems.</p>
-<div class="buttons">
-<a class="btn" href="#projects">View My Projects ↗</a>
-<a class="btn alt" href="#contact">Contact Me</a>
+    <div class="eyebrow">Computer Science Portfolio · Indore, India</div>
+
+    <h1>Yashraj Singh<br><span>Sisodiya.</span></h1>
+
+    <div class="role">Aspiring Software Engineer | ML & Cloud Enthusiast</div>
+
+    <p class="lead">
+        I am a Computer Science graduate interested in software development,
+        machine learning, data analysis and cloud computing. I enjoy learning
+        through hands-on projects and building technology solutions for
+        practical problems.
+    </p>
+
+    <div class="buttons">
+        <a class="btn" href="#projects">View My Projects ↗</a>
+        <a class="btn alt" href="#contact">Contact Me</a>
+    </div>
+
+    <div class="social">
+        <a href="https://github.com/Yashraj2206" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/yashraj-sisodiya-b7132937a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="mailto:yashrajsisodiya87@gmail.com">Email ↗</a>
+    </div>
 </div>
-<div class="social">
-<a href="https://github.com/Yashraj2206" target="_blank">GitHub ↗</a>
-<a href="https://www.linkedin.com/in/yashraj-sisodiya-b7132937a/" target="_blank">LinkedIn ↗</a>
-<a href="mailto:yashrajsisodiya87@gmail.com">Email ↗</a>
-</div>
-</div>
+
 <div class="portrait">
-<div>
-<img src="profile2.jpeg" alt="Yashraj Singh Sisodiya" onerror="this.onerror=null;this.src='Profile.jpeg'">
+    <div>
+        <img src="profile2.jpeg"
+             alt="Yashraj Singh Sisodiya"
+             onerror="this.onerror=null;this.src='Profile.jpeg'">
+    </div>
 </div>
-</div>
+
 </section>
 
+<!-- ABOUT -->
 <section id="about">
 <div class="wrap">
-<div class="section-head">
-<div class="label">01 / About</div>
-<h2>Learning, building and solving problems.</h2>
-<p>My academic background, interests and approach to technology.</p>
-</div>
-<div class="about">
-<div class="panel">
-<p>I am Yashraj Singh Sisodiya, a Computer Science graduate from Medicaps University, Indore. I am interested in developing practical software applications and exploring how data and machine learning can help solve real-world problems.</p>
-<p>My learning interests include Python programming, machine learning, data preprocessing, web technologies, databases and cloud fundamentals. I value continuous learning, analytical thinking and hands-on implementation.</p>
-<p>This portfolio focuses only on my IT and academic profile. My creative video-editing and media work is maintained separately.</p>
-</div>
-<div class="facts">
-<div class="fact"><b>Degree</b><span>B.Tech – Computer Science</span></div>
-<div class="fact"><b>University</b><span>Medicaps University, Indore</span></div>
-<div class="fact"><b>CGPA</b><span>7.11</span></div>
-<div class="fact"><b>Interests</b><span>Software Development · ML · Cloud Computing</span></div>
-</div>
-</div>
+
+    <div class="section-head">
+        <div class="label">01 / About</div>
+        <h2>Learning, building and solving problems.</h2>
+        <p>My academic background, interests and approach to technology.</p>
+    </div>
+
+    <div class="about">
+
+        <div class="panel">
+            <p>
+                I am Yashraj Singh Sisodiya, a Computer Science graduate
+                from Medicaps University, Indore. I am interested in
+                developing practical software applications and exploring
+                how data and machine learning can help solve real-world problems.
+            </p>
+
+            <p>
+                My learning interests include Python programming,
+                machine learning, data preprocessing, web technologies,
+                databases and cloud fundamentals. I value continuous
+                learning, analytical thinking and hands-on implementation.
+            </p>
+
+            <p>
+                This portfolio focuses only on my IT and academic profile.
+                My creative video-editing and media work is maintained separately.
+            </p>
+        </div>
+
+        <div class="facts">
+            <div class="fact">
+                <b>Degree</b>
+                <span>B.Tech – Computer Science</span>
+            </div>
+
+            <div class="fact">
+                <b>University</b>
+                <span>Medicaps University, Indore</span>
+            </div>
+
+            <div class="fact">
+                <b>CGPA</b>
+                <span>7.11</span>
+            </div>
+
+            <div class="fact">
+                <b>Interests</b>
+                <span>Software Development · ML · Cloud Computing</span>
+            </div>
+        </div>
+
+    </div>
 </div>
 </section>
 
+<!-- EDUCATION -->
 <section id="education">
 <div class="wrap">
-<div class="section-head">
-<div class="label">02 / Education</div>
-<h2>Academic background.</h2>
-<p>Education details as listed in my resume.</p>
-</div>
-<div class="education">
-<div class="edu">
-<h3>B.Tech – Computer Science</h3>
-<p>Medicaps University, Indore, India</p>
-<p>August 2022 – June 2026</p>
-<p><b>CGPA: 7.11</b></p>
-</div>
-<div class="edu">
-<h3>Higher Secondary (Class XII)</h3>
-<p>St. Mary's Co-Ed School</p>
-<p>Harda, Madhya Pradesh · June 2022</p>
-<p><b>70.2%</b></p>
-</div>
-<div class="edu">
-<h3>Secondary (Class X)</h3>
-<p>St. Mary's Co-Ed School</p>
-<p>Harda, Madhya Pradesh · June 2020</p>
-<p><b>80.6%</b></p>
-</div>
-</div>
+
+    <div class="section-head">
+        <div class="label">02 / Education</div>
+        <h2>Academic background.</h2>
+        <p>Education details as listed in my resume.</p>
+    </div>
+
+    <div class="education">
+
+        <div class="edu">
+            <h3>B.Tech – Computer Science</h3>
+            <p>Medicaps University, Indore, India</p>
+            <p>August 2022 – June 2026</p>
+            <p><b>CGPA: 7.11</b></p>
+        </div>
+
+        <div class="edu">
+            <h3>Higher Secondary (Class XII)</h3>
+            <p>St. Mary's Co-Ed School</p>
+            <p>Harda, Madhya Pradesh · June 2022</p>
+            <p><b>70.2%</b></p>
+        </div>
+
+        <div class="edu">
+            <h3>Secondary (Class X)</h3>
+            <p>St. Mary's Co-Ed School</p>
+            <p>Harda, Madhya Pradesh · June 2020</p>
+            <p><b>80.6%</b></p>
+        </div>
+
+    </div>
 </div>
 </section>
 
+<!-- SKILLS -->
 <section id="skills">
 <div class="wrap">
-<div class="section-head">
-<div class="label">03 / Technical Skills</div>
-<h2>Tools and technologies.</h2>
-<p>Technical skills included in my resume.</p>
-</div>
-<div class="skills">
-<div class="skill">Python<small>Programming</small></div>
-<div class="skill">C<small>Programming</small></div>
-<div class="skill">C++<small>Programming</small></div>
-<div class="skill">JavaScript<small>Programming</small></div>
-<div class="skill">SQL<small>Database</small></div>
-<div class="skill">HTML<small>Web technology</small></div>
-<div class="skill">CSS<small>Web technology</small></div>
-<div class="skill">NumPy<small>Python library</small></div>
-<div class="skill">Pandas<small>Python library</small></div>
-<div class="skill">Power BI<small>Analytics</small></div>
-<div class="skill">Microsoft Excel<small>Analytics</small></div>
-<div class="skill">VS Code<small>Development tool</small></div>
-<div class="skill">Git<small>Version control</small></div>
-<div class="skill">GitHub<small>Code hosting</small></div>
-</div>
+
+    <div class="section-head">
+        <div class="label">03 / Technical Skills</div>
+        <h2>Tools and technologies.</h2>
+        <p>Technical skills included in my resume.</p>
+    </div>
+
+    <div class="skills">
+        <div class="skill">Python<small>Programming</small></div>
+        <div class="skill">C<small>Programming</small></div>
+        <div class="skill">C++<small>Programming</small></div>
+        <div class="skill">JavaScript<small>Programming</small></div>
+        <div class="skill">SQL<small>Database</small></div>
+        <div class="skill">HTML<small>Web technology</small></div>
+        <div class="skill">CSS<small>Web technology</small></div>
+        <div class="skill">NumPy<small>Python library</small></div>
+        <div class="skill">Pandas<small>Python library</small></div>
+        <div class="skill">Power BI<small>Analytics</small></div>
+        <div class="skill">Microsoft Excel<small>Analytics</small></div>
+        <div class="skill">VS Code<small>Development tool</small></div>
+        <div class="skill">Git<small>Version control</small></div>
+        <div class="skill">GitHub<small>Code hosting</small></div>
+    </div>
+
 </div>
 </section>
 
+<!-- INTERNSHIP -->
 <section id="internship">
 <div class="wrap">
-<div class="section-head">
-<div class="label">04 / Internship</div>
-<h2>AWS Academy Cloud Internship.</h2>
-<p>Cloud learning and practical exposure.</p>
-</div>
-<div class="timeline">
-<article class="timeline-item">
-<div class="topline">
-<h3>AWS Academy Cloud Internship</h3>
-<span class="date">05 June 2025 – 04 July 2025 · Indore, India</span>
-</div>
-<p>Completed AWS Academy Cloud Foundations and Cloud Architecting courses.</p>
-<ul>
-<li>Gained hands-on exposure to core AWS services including EC2, S3, VPC and IAM.</li>
-<li>Developed an understanding of cloud architecture, deployment strategies and security best practices.</li>
-<li>Applied cloud concepts through practical labs and scenario-based exercises.</li>
-</ul>
-</article>
-</div>
+
+    <div class="section-head">
+        <div class="label">04 / Internship</div>
+        <h2>AWS Academy Cloud Internship.</h2>
+        <p>Cloud learning and practical exposure.</p>
+    </div>
+
+    <div class="timeline">
+        <article class="timeline-item">
+
+            <div class="topline">
+                <h3>AWS Academy Cloud Internship</h3>
+                <span class="date">05 June 2025 – 04 July 2025 · Indore, India</span>
+            </div>
+
+            <p>
+                Completed AWS Academy Cloud Foundations and Cloud Architecting courses.
+            </p>
+
+            <ul>
+                <li>Gained hands-on exposure to core AWS services including EC2, S3, VPC and IAM.</li>
+                <li>Developed an understanding of cloud architecture, deployment strategies and security best practices.</li>
+                <li>Applied cloud concepts through practical labs and scenario-based exercises.</li>
+            </ul>
+
+        </article>
+    </div>
+
 </div>
 </section>
 
+<!-- PROJECTS -->
 <section id="projects">
 <div class="wrap">
-<div class="section-head">
-<div class="label">05 / Projects</div>
-<h2>Selected academic projects.</h2>
-<p>Exactly two machine-learning projects from my resume.</p>
-</div>
 
-<div class="projects">
+    <div class="section-head">
+        <div class="label">05 / Projects</div>
+        <h2>Selected academic projects.</h2>
+        <p>Machine-learning projects and practical applications.</p>
+    </div>
 
-<!-- PROJECT 01 -->
-<article class="project">
-<div class="num">PROJECT 01</div>
-<h3>Laptop Price Predictor</h3>
-<p>Developed a machine-learning model to estimate laptop prices from hardware specifications and brand features. The work includes data cleaning, preprocessing, feature engineering, regression-model training and performance evaluation.</p>
-<div class="chips">
-<span class="chip">Python</span>
-<span class="chip">Machine Learning</span>
-<span class="chip">Data Preprocessing</span>
-<span class="chip">Regression</span>
-</div>
-<div class="project-links">
-<a class="btn" href="https://laptop-price-predictor-w2hz.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-<a class="repo" href="https://github.com/Yashraj2206/Laptop-Price-Predictor" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
-</div>
-</article>
+    <div class="projects">
 
-<!-- PROJECT 02 -->
-<article class="project">
-<div class="num">PROJECT 02</div>
-<h3>Crop Yield Prediction & Fertilizer Recommendation</h3>
-<p>Developed a machine-learning-based system that predicts crop yield using soil nutrients, weather conditions and crop type. It also recommends suitable fertilizers to support improved agricultural decisions.</p>
-<div class="chips">
-<span class="chip">Machine Learning</span>
-<span class="chip">Data Analysis</span>
-<span class="chip">Prediction System</span>
-<span class="chip">Flask</span>
-</div>
-<div class="project-links">
-<a class="btn" href="https://crop-yeild-prediction-analyzer.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-<a class="repo" href="https://github.com/Yashraj2206/Crop-Yeild-Prediction-Analyzer" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
-</div>
-</article>
+        <!-- PROJECT 01 -->
+        <article class="project">
 
-</div>
+            <div class="num">PYTHON PROJECT · 01</div>
+
+            <h3>Laptop Price Predictor</h3>
+
+            <p>
+                Developed a machine-learning model to estimate laptop prices
+                from hardware specifications and brand features. The work
+                includes data cleaning, preprocessing, feature engineering,
+                regression-model training and performance evaluation.
+            </p>
+
+            <div class="chips">
+                <span class="chip">Python</span>
+                <span class="chip">Machine Learning</span>
+                <span class="chip">Data Preprocessing</span>
+                <span class="chip">Regression</span>
+            </div>
+
+            <div class="project-links">
+                <a class="btn"
+                   href="https://laptop-price-predictor-w2hz.onrender.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Live Demo ↗
+                </a>
+
+                <a class="repo"
+                   href="https://github.com/Yashraj2206/Laptop-Price-Predictor"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View on GitHub ↗
+                </a>
+            </div>
+
+        </article>
+
+        <!-- PROJECT 02 -->
+        <article class="project">
+
+            <div class="num">PYTHON PROJECT · 02</div>
+
+            <h3>Crop Yield Prediction Analyzer</h3>
+
+            <p>
+                Developed a machine-learning-based system that predicts
+                crop yield using soil nutrients, weather conditions and
+                crop type. It also recommends suitable fertilizers to
+                support improved agricultural decisions.
+            </p>
+
+            <div class="chips">
+                <span class="chip">Python</span>
+                <span class="chip">Flask</span>
+                <span class="chip">Machine Learning</span>
+                <span class="chip">Data Analysis</span>
+            </div>
+
+            <div class="project-links">
+                <a class="btn"
+                   href="https://crop-yeild-prediction-analyzer.onrender.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Live Demo ↗
+                </a>
+
+                <a class="repo"
+                   href="https://github.com/Yashraj2206/Crop-Yeild-Prediction-Analyzer"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View on GitHub ↗
+                </a>
+            </div>
+
+        </article>
+
+    </div>
 </div>
 </section>
 
+<!-- CONTACT -->
 <section id="contact">
 <div class="wrap">
-<div class="section-head">
-<div class="label">06 / Contact</div>
-<h2>Let's connect.</h2>
-<p>For opportunities, collaboration and professional conversations.</p>
-</div>
-<div class="contacts">
-<div class="contact"><small>Email</small><a href="mailto:yashrajsisodiya87@gmail.com">yashrajsisodiya87@gmail.com</a></div>
-<div class="contact"><small>Phone</small><a href="tel:+917909364355">+91 7909364355</a></div>
-<div class="contact"><small>GitHub</small><a href="https://github.com/Yashraj2206" target="_blank">github.com/Yashraj2206 ↗</a></div>
-<div class="contact"><small>LinkedIn</small><a href="https://www.linkedin.com/in/yashraj-sisodiya-b7132937a/" target="_blank">Yashraj Singh Sisodiya ↗</a></div>
-</div>
+
+    <div class="section-head">
+        <div class="label">06 / Contact</div>
+        <h2>Let's connect.</h2>
+        <p>For opportunities, collaboration and professional conversations.</p>
+    </div>
+
+    <div class="contacts">
+
+        <div class="contact">
+            <small>Email</small>
+            <a href="mailto:yashrajsisodiya87@gmail.com">
+                yashrajsisodiya87@gmail.com
+            </a>
+        </div>
+
+        <div class="contact">
+            <small>Phone</small>
+            <a href="tel:+917909364355">+91 7909364355</a>
+        </div>
+
+        <div class="contact">
+            <small>GitHub</small>
+            <a href="https://github.com/Yashraj2206"
+               target="_blank"
+               rel="noopener noreferrer">
+                github.com/Yashraj2206 ↗
+            </a>
+        </div>
+
+        <div class="contact">
+            <small>LinkedIn</small>
+            <a href="https://www.linkedin.com/in/yashraj-sisodiya-b7132937a/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Yashraj Singh Sisodiya ↗
+            </a>
+        </div>
+
+    </div>
 </div>
 </section>
 
@@ -311,8 +885,8 @@ section{padding:58px 0}
 
 <footer>
 <div class="wrap foot">
-<span>© 2026 Yashraj Singh Sisodiya</span>
-<span>Computer Science Portfolio · Learning by building</span>
+    <span>© 2026 Yashraj Singh Sisodiya</span>
+    <span>Computer Science Portfolio · Learning by building</span>
 </div>
 </footer>
 
